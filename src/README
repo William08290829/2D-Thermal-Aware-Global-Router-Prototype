@@ -1,0 +1,33 @@
+CS6135 VLSI Physical Design Automation – Homework 4: Global Routing
+====================================
+
+How to Compile
+-----
+```
+cd src
+make            # An executable file "hw4" will be generated in "HW4/bin".
+make clean      # If you want to remove it.
+```
+
+How to Run
+---
+Executable takes an input testcase (.txt) and an output path (.out)
+
+- Usage:
+  ```
+  ./hw4 <input txt file> <output out file> 
+  ```
+- Example:
+  ```
+  ./hw4 ./testcase/public1.txt ./output/public1.out
+  ```
+
+
+Utilities
+---------
+
+- `verifier/verify`: TA-provided checker. Example:
+  ```
+  ./verify ../testcase/public1.txt ../output/public1.out
+  ```
+

@@ -1,0 +1,29 @@
+grading on 114000000:
+         checking item          | status
+        ------------------------|--------
+         correct tar.gz         | yes
+         correct file structure | yes
+         have README            | yes
+         have Makefile          | yes
+         correct make clean     | yes
+         correct make           | yes
+        
+          testcase |   overflow | wirelength |    runtime | status
+        -----------|------------|------------|------------|--------
+           public1 |          0 |       7097 |       0.06 | success
+           public2 |          0 |     304748 |       2.70 | success
+           public3 |          0 |    1030374 |      57.22 | success
+           public4 |          0 |    2275306 |     273.60 | success
+        ```
+
+        Wirelength 7139
+        Wirelength 304776
+        Wirelength 1029488
+        Wirelength 2284246
+
+  testcase |   overflow | wirelength |    runtime | status
+-----------|------------|------------|------------|--------
+   public1 |          0 |       7139 |       0.05 | success
+   public2 |          0 |     304830 |       5.62 | success
+   public3 |          0 |    1030352 |      62.97 | success
+   public4 |          0 |    2294112 |     141.98 | success

@@ -1,0 +1,77 @@
+./example \
+  --lcf ./ThermalFiles/my_example.lcf \
+  --m   ./ThermalFiles/example.materials \
+  --sp  ./ThermalFiles/silicon_layer_example.ptrace \
+  --o   ../output/my.steady \
+  --grid_out ../output/my.grid.steady \
+  --grid_out_all ../output/grid_layers
+
+./scripts/split_grid_steady.py ../output/my.grid.steady 5 32 32
+
+./scripts/grid_thermal_map.py ./ThermalFiles/interconnect.flp ../output/grid_layers/layer_0.grid.steady 32 32 ../output/metal_layer.png
+
+
+no TA:
+    [Router] Nets crossing top 5% hot tiles: 258/2188
+    [Router] Nets with source or destination in top 5% hot tiles: 219/2188
+    [Router] Wire segments in top 5% hot tiles: 564/7161
+    [OutputWriter] Total Wirelength: 7161
+
+    if 不算pin在hotspot的
+    [Router] Wire segments in top 5% hot tiles: 268/3680
+    
+
+TA:
+    [Router] Nets crossing top 5% hot tiles: 233/2188
+    [Router] Nets with source or destination in top 5% hot tiles: 219/2188
+    [Router] Wire segments in top 5% hot tiles: 341/7629
+    [OutputWriter] Total Wirelength: 7629
+
+    if 不算pin在hotspot的
+    [Router] Wire segments in top 5% hot tiles: 71/4146
+
+
+
+# capacity=1000
+no TA:
+    [Router] Nets crossing top 5% hot tiles: 253/2188
+    [Router] Nets with source or destination in top 5% hot tiles: 219/2188
+    [Router] Wire segments in top 5% hot tiles: 547/7069
+    [OutputWriter] Total Wirelength: 7069
+    
+    if 不算pin在hotspot的
+    [Router] Wire segments in top 5% hot tiles: 250/3595
+  
+
+TA:
+    [Router] Nets crossing top 5% hot tiles: 220/2188
+    [Router] Nets with source or destination in top 5% hot tiles: 219/2188
+    [Router] Wire segments in top 5% hot tiles: 279/7467
+    [OutputWriter] Total Wirelength: 7467
+
+    if 不算pin在hotspot的
+    [Router] Wire segments in top 5% hot tiles: 24/3993  
+
+
+
+
+
+tile_w / tile_h 要可以自動讀取
+可以自由切換TA
+
+===========================================================
+TA:
+    [Router] Hot tiles (temp >= 355.653):
+    (19, 0) (20, 0) (21, 0) (19, 1) (20, 1) (21, 1) (19, 2) (20, 2) (16, 3) (17, 3) (18, 3) (19, 3) (20, 3) (17, 4) (18, 4) (19, 4) (20, 4) (11, 6) (12, 6) (13, 6) (14, 6) (15, 6) (11, 7) (12, 7) (13, 7) (14, 7) (15, 7) (16, 7) (17, 7) (18, 7) (19, 7) (15, 8) (16, 8) (17, 8) (18, 8) (19, 8) (20, 8) (16, 9) (17, 9) (18, 9) (19, 9) (20, 9) (16, 10) (17, 10) (18, 10) (19, 10) (20, 10) (16, 11) (17, 11) (18, 11) (19, 11) (20, 11) 
+    [Router] Nets crossing top 5% hot tiles: 235/2188
+    [Router] Nets with source or destination in top 5% hot tiles: 229/2188
+    [Router] Wire segments in top 5% hot tiles: 88/4273
+    [OutputWriter] Total Wirelength: 7753
+
+No TA:
+    [Router] Hot tiles (temp >= 354.396):
+    (19, 0) (20, 0) (21, 0) (19, 1) (20, 1) (21, 1) (19, 2) (20, 2) (16, 3) (17, 3) (18, 3) (19, 3) (20, 3) (17, 4) (18, 4) (19, 4) (20, 4) (10, 6) (11, 6) (12, 6) (13, 6) (14, 6) (15, 6) (12, 7) (13, 7) (14, 7) (15, 7) (16, 7) (17, 7) (18, 7) (19, 7) (15, 8) (16, 8) (17, 8) (18, 8) (19, 8) (20, 8) (16, 9) (17, 9) (18, 9) (19, 9) (20, 9) (16, 10) (17, 10) (18, 10) (19, 10) (20, 10) (16, 11) (17, 11) (18, 11) (19, 11) (20, 11) 
+    [Router] Nets crossing top 5% hot tiles: 266/2188
+    [Router] Nets with source or destination in top 5% hot tiles: 233/2188
+    [Router] Wire segments in top 5% hot tiles: 273/3680
+    [OutputWriter] Total Wirelength: 7161 
